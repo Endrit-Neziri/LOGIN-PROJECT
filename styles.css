@@ -1,0 +1,306 @@
+/* Reset CSS moderne pour une base propre et cohérente */
+
+/* Supprime les marges et paddings par défaut */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Utilise border-box pour une gestion simplifiée des tailles */
+}
+
+/* Normalise les éléments HTML */
+html {
+  /* Définit une taille de police de base pour une meilleure accessibilité */
+  font-size: 100%; /* 16px par défaut */
+  /* Améliore le rendu du texte */
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  /* Supprime le scroll indésirable sur certains navigateurs */
+  overflow-x: hidden;
+  /* Définit une base lisse pour le défilement */
+  scroll-behavior: smooth;
+}
+
+/* Normalise le comportement du body */
+body {
+  /* Police par défaut moderne et lisible */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.5; /* Espacement de ligne confortable */
+  /* Améliore le rendu du texte */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Supprime les comportements indésirables */
+  min-height: 100vh; /* Garantit que le body occupe au moins toute la hauteur de la vue */
+}
+
+/* Réinitialise les éléments de liste */
+ul, ol {
+  list-style: none;
+}
+
+/* Réinitialise les liens */
+a {
+  text-decoration: none;
+  color: inherit; /* Hérite de la couleur du parent pour plus de flexibilité */
+}
+
+/* Réinitialise les images */
+img, picture, video, canvas, svg {
+  display: block; /* Évite les espaces indésirables sous les images */
+  max-width: 100%; /* Assure une responsivité par défaut */
+  height: auto; /* Maintient les proportions */
+}
+
+/* Réinitialise les formulaires */
+button, input, select, textarea {
+  font: inherit; /* Hérite des propriétés de police du parent */
+  border: none; /* Supprime les bordures par défaut */
+  background: none; /* Supprime les fonds par défaut */
+  outline: none; /* Supprime le focus par défaut (peut être stylisé plus tard) */
+  appearance: none; /* Supprime les styles natifs des navigateurs */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* Améliore l'accessibilité pour les boutons */
+button {
+  cursor: pointer; /* Indique que le bouton est cliquable */
+}
+
+/* Normalise les tableaux */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Supprime les bordures et marges par défaut des éléments de formulaire */
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Réinitialise les citations */
+blockquote, q {
+  quotes: none;
+}
+
+/* Supprime les styles par défaut des éléments de texte inline */
+b, strong, i, em {
+  font-style: normal;
+  font-weight: normal;
+}
+
+/* Améliore la cohérence des éléments de contenu incorporé */
+iframe {
+  border: 0;
+}
+
+/* Définit une base pour les éléments interactifs */
+:focus {
+  outline: 0; /* Supprime l'outline par défaut, à personnaliser si besoin */
+}
+
+/* Supprime les animations par défaut pour les utilisateurs préférant un mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Améliore la responsivité pour les petits écrans */
+@media (max-width: 600px) {
+  html {
+    font-size: 90%; /* Réduit légèrement la taille de police pour les petits écrans */
+  }
+}
+
+
+
+.container
+{
+        background: linear-gradient(
+        135deg,
+        #0f0f1a 0%,
+        #1a1a2e 20%,
+        #23233b 40%,
+        #2c2c54 60%,
+        #3b3b70 75%,
+        #1a1a40 90%,
+        #0d0d1a 100%
+    );
+    background-size: cover;
+    color: #e0e0f0;
+    font-family: 'Inter', 'Roboto', sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container .logo
+{
+       position: relative;
+  padding: 60px 150px 200px 150px;
+  border-radius: 15px;
+  background-color: #111222;
+  overflow: hidden;
+  z-index: 0;
+  border: 3px solid transparent; /* Pour éviter sauter de mise en page */
+}
+
+
+.container .logo::before {
+  content: "";
+  position: absolute;
+  top: -5px; left: -5px; right: -5px; bottom: -5px;
+  border-radius: 20px;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    #00fff7,
+    #bb33ff,
+    #00fff7,
+    #bb33ff,
+    #00fff7
+  );
+  animation: rotateLight 4s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 6px #00fff7)
+          drop-shadow(0 0 10px #bb33ff);
+  z-index: -1;
+}
+
+@keyframes rotateLight {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+.container .logo .form
+ {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centre tous les enfants horizontalement */
+}
+
+
+
+.container .logo .form label
+{
+    color: #FFF;
+    font-size: 25px;
+    font-family: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    letter-spacing: 3px;
+    padding-bottom: 50px;
+}
+
+
+
+
+
+.container .logo .form .btn-tech
+{
+    
+    border: 3px solid rgb(197, 192, 192);
+    border-radius: 8px; /* Tech, moderne, pro */
+    padding: 14px;
+    padding-left: 50px;
+    padding-right: 50px;
+    color: #FFF;
+    margin-top: 40px;
+}
+
+
+
+.container .logo .form .btn-tech::before
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+
+.container .logo .form .btn-tech:hover::before
+ {
+  left: 0;
+}
+
+
+.container .logo .form .btn-tech:hover
+ {
+  border-color: #00ffff;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.4), 0 0 20px rgba(255, 0, 255, 0.2);
+  color: #00ffff;
+  transition: 0.3s ease;
+}
+
+
+
+
+.container .logo .form input
+{
+    border: none;
+    padding: 0;
+    display: block;
+    margin: 0;
+    color: #fff;
+}
+
+
+/* Conteneur pour input + icône */
+.container .logo .form .input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 2px solid #555;
+    padding: 10px;
+    margin: 20px 0; /* même marge que tes inputs avant */
+    border-radius: 8px;
+    background-color: #1a1a2e;
+    width: 100%;
+    max-width: 350px; /* adapte selon ta mise en page */
+}
+
+/* Style icône */
+.container .logo .form .input-wrapper .icon {
+    color: #00ffff;
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+/* Style input dans wrapper */
+.container .logo .form .input-wrapper input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    font-size: 16px;
+    padding: 0; /* enlever padding pour éviter double padding */
+}
